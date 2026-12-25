@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6554d8">
+  <title>晨曦本地题库 · 免费开源</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="desktop-titlebar" class="desktop-titlebar" hidden><span class="desktop-title-mark" aria-hidden="true">晨</span><strong>晨曦本地题库</strong><span class="desktop-title-caption">本地 AI 学习工具</span><button type="button" data-desktop-action="hide-to-tray" title="保持 OCS 接口运行，可从系统托盘恢复窗口">后台运行</button></div>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-icon">晨</span><span>晨曦题库<small>本地版 · 开源免费</small></span></a>
+      <p class="nav-label">学习工作台</p>
+      <nav aria-label="主导航">
+        <button data-tab="search" class="nav-item active"><span>⌕</span> 搜题</button>
+        <button data-tab="bank" class="nav-item"><span>▤</span> 本地题库</button>
+        <button data-tab="history" class="nav-item"><span>◷</span> 查询记录</button>
+        <button data-tab="ocs" class="nav-item"><span>⇄</span> OCS 接入</button>
+        <button data-tab="settings" class="nav-item"><span>⚙</span> AI 设置</button>
+        <a class="nav-item qq-group-link" href="https://qm.qq.com/q/uvvIn3bpzG" target="_blank" rel="noopener noreferrer" title="加入晨曦题库 QQ 群 374682951"><span aria-hidden="true">↗</span> QQ 群</a>
+      </nav>
+      <div class="online-card"><strong>想省去接口配置？</strong><p>在线版无需自备 AI Key，打开网页即可使用。</p><a href="https://tiku.wankk.cn/online#search" target="_blank" rel="noreferrer">体验在线题库 ↗</a><small>在线服务按其页面规则计费</small></div>
+      <p class="sidebar-foot"><span class="status-dot"></span> 运行于你的电脑<br>仅本机可访问</p>
+    </aside>
+    <main>
+      <header class="topbar"><span>晨曦本地题库 <span class="version">v1.2.3</span></span><span class="local-badge">● 本地运行</span></header>
+      <div id="view" aria-live="polite"><p class="loading">正在连接本地服务…</p></div>
+      <footer>软件免费使用 · AI 调用由你的服务商计费 · 答案仅供学习参考</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="edit-dialog"></dialog>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+</body>
+</html>

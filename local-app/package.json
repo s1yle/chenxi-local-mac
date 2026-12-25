@@ -1,0 +1,10 @@
+{
+  "name": "chenxi-local-question-bank",
+  "version": "1.2.3",
+  "description": "晨曦本地题库：自带 AI Key 的免费开源本地搜题工具",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": { "start": "node server.mjs" }
+}

@@ -1,0 +1,47 @@
+name: Build macOS App
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-mac-arm64:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Install dependencies
+        working-directory: desktop
+        run: npm ci --no-audit --no-fund
+
+      - name: Build DMG and ZIP (Apple Silicon)
+        working-directory: desktop
+        run: npm run package:mac
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: chenxi-local-mac-arm64
+          path: |
+            outputs/desktop-dist/chenxi-local-mac-arm64.dmg
+            outputs/desktop-dist/chenxi-local-mac-arm64.zip
+          if-no-files-found: error
+
+      - name: Attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            outputs/desktop-dist/chenxi-local-mac-arm64.dmg
+            outputs/desktop-dist/chenxi-local-mac-arm64.zip

@@ -1,0 +1,75 @@
+{
+  "name": "chenxi-local-desktop",
+  "version": "1.2.3",
+  "description": "晨曦本地题库 Windows 桌面版",
+  "author": "晨曦题库",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "scripts": {
+    "postinstall": "install-electron",
+    "start": "electron .",
+    "package": "electron-builder --win nsis portable --x64 --publish never",
+    "package:mac": "electron-builder --mac dmg zip --arm64 --publish never",
+    "package:mac:intel": "electron-builder --mac dmg zip --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.2.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "cc.chenxi.localquestionbank",
+    "productName": "晨曦本地题库",
+    "copyright": "Copyright © 晨曦题库",
+    "asar": true,
+    "npmRebuild": false,
+    "electronDist": "node_modules/electron/dist",
+    "directories": { "output": "../outputs/desktop-dist" },
+    "extraMetadata": { "main": "desktop/main.mjs" },
+    "files": [
+      "package.json",
+      { "from": ".", "to": "desktop", "filter": ["main.mjs", "policy.mjs", "preload.cjs", "assets/icon.png"] },
+      { "from": "../local-app", "to": "local-app", "filter": ["server.mjs", "public/**", "package.json", "LICENSE", "README.md"] }
+    ],
+    "win": {
+      "target": [ { "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] } ],
+      "icon": "assets/icon.ico",
+      "artifactName": "chenxi-local-windows-x64.exe",
+      "signExecutable": false
+    },
+    "nsis": {
+      "artifactName": "chenxi-local-setup-x64.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "selectPerMachineByDefault": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "晨曦题库",
+      "deleteAppDataOnUninstall": false,
+      "packElevateHelper": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "include": "installer.nsh"
+    },
+    "portable": {
+      "artifactName": "chenxi-local-windows-x64.exe",
+      "requestExecutionLevel": "user"
+    },
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["arm64"] },
+        { "target": "zip", "arch": ["arm64"] }
+      ],
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.education",
+      "artifactName": "chenxi-local-mac-${arch}.${ext}",
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "chenxi-local-mac-${arch}.${ext}"
+    }
+  }
+}

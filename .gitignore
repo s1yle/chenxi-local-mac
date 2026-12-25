@@ -1,0 +1,14 @@
+node_modules/
+outputs/
+dist/
+*.log
+*.pid
+.DS_Store
+
+# Local secrets and runtime state — never commit these
+ocs-config.json
+ocs-config-array.json
+data/
+master.key
+local.sqlite
+local.sqlite-*
